@@ -4,7 +4,7 @@
 
 > **Concept only.** This is an independent design exploration. It is not affiliated with, endorsed by, or the live website of WakeWater Beverage Co. No checkout, no orders.
 
-**Live demo:** https://wakewater-mockups.vercel.app
+**Live demo:** https://wakewater.starterdev.com
 
 ## Concepts, prioritized
 
