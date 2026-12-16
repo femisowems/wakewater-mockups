@@ -6,16 +6,20 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" id="themeColor" content="#eaf3fb" />
 <script>
-  /* Set the theme before first paint: saved choice wins, else the system setting. */
+  /* Set the theme before first paint: a saved (explicitly toggled) choice always
+     wins. With no saved choice, mobile widths default to the bright light theme
+     even when the system prefers dark; desktop follows the system setting. */
   (function(){
     var theme = null;
     try { theme = window.localStorage.getItem('wakewater-theme'); } catch (e) {}
+    var isMobile = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
     if (theme !== 'light' && theme !== 'dark') {
-      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      theme = isMobile ? 'light'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
     }
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.getElementById('themeColor');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#020b2e' : '#eaf3fb');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#020b2e' : (isMobile ? '#eef7ff' : '#eaf3fb'));
   })();
 </script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000f3d'/%3E%3Cpath fill='%238ee63a' d='M32 10C32 10 17 27.6 17 38a15 15 0 0 0 30 0C47 27.6 32 10 32 10Z'/%3E%3Cpath fill='%23001a6e' d='M35 21 26 35.5h5.4L29 46l9.5-14.5h-5.4L35 21Z'/%3E%3C/svg%3E" />
@@ -67,6 +71,36 @@
     color-scheme:dark;
   }
   :root[data-theme="light"]{ color-scheme:light; }
+  /* Mobile light theme: bright pale-blue/white presentation background with
+     white cards and navy text. Applies at phone widths whenever dark has not
+     been explicitly chosen (data-theme="dark" from the toggle still wins,
+     including with no JS, where mobile also defaults light). */
+  @media (max-width:768px){
+    :root:not([data-theme="dark"]){
+      --bg:#eef7ff; --panel:#ffffff; --panel-2:#f4faff; --ink:#04124a; --muted:#334e7d;
+      --line:#c9dff2; --chip:#e6f3ff; --icon:#001a6e;
+      --stage-a:#cdeaff; --stage-b:#f2fbff;
+      --site-bg:#ffffff; --site-panel:#f4faff; --site-line:#c9dff2; --site-ink:#04124a;
+      --site-muted:#334e7d; --site-body:#223a68; --site-accent:#0369a1; --site-chip:#ffffff;
+      --moment-on-bg:#001a6e; --moment-on-ink:#ffffff;
+      --shadow:0 16px 40px rgba(0,80,160,.14);
+      color-scheme:light;
+    }
+    :root:not([data-theme="dark"]) body{
+      background:linear-gradient(180deg,#f4fbff 0%,#e6f3ff 42%,#f7fcff 100%);
+    }
+    /* Find Your Wake quiz: bright and clean on mobile, strong contrast */
+    :root:not([data-theme="dark"]) .quiz-shell{background:#ffffff; border-color:#c9dff2;}
+    :root:not([data-theme="dark"]) .quiz-body{background:linear-gradient(180deg,#ffffff 0%,#f2f9ff 100%);}
+    :root:not([data-theme="dark"]) .q-step{color:#0369a1;}
+    :root:not([data-theme="dark"]) .q-title{color:#04124a;}
+    :root:not([data-theme="dark"]) .opt{background:#ffffff; border-color:#c9dff2; color:#04124a; box-shadow:0 6px 18px rgba(0,80,160,.08);}
+    :root:not([data-theme="dark"]) .opt span{color:#3d5684;}
+    :root:not([data-theme="dark"]) .opt:hover{border-color:#22d3ee;}
+    :root:not([data-theme="dark"]) .opt[aria-pressed="true"]{background:#eaf7dc; border-color:#8ee63a;}
+    :root:not([data-theme="dark"]) .why div,
+    :root:not([data-theme="dark"]) .bundle-box{background:#ffffff;}
+  }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
@@ -712,7 +746,8 @@
   function applyTheme(theme, save){
     document.documentElement.setAttribute('data-theme', theme);
     var meta = document.getElementById('themeColor');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#020b2e' : '#eaf3fb');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#020b2e'
+      : (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) ? '#eef7ff' : '#eaf3fb');
     if (themeToggle){
       themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
