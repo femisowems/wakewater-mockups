@@ -153,8 +153,11 @@
   @keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
 
   /* ---------- homepage mockup ---------- */
-  .browser{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
-  .browser-bar{display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--panel-2); border-bottom:1px solid var(--line);}
+  .browser{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); max-height:min(880px, calc(100dvh - 32px)); overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:rgba(90,130,190,.55) transparent; -webkit-overflow-scrolling:touch;}
+  .browser::-webkit-scrollbar{width:8px;}
+  .browser::-webkit-scrollbar-thumb{background:rgba(90,130,190,.55); border-radius:999px;}
+  .browser::-webkit-scrollbar-track{background:transparent;}
+  .browser-bar{display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--panel-2); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5;}
   .browser-bar .dots{display:flex; gap:6px;}
   .browser-bar .dots i{width:11px; height:11px; border-radius:50%; background:#c7d5e8; display:block;}
   .browser-bar .url{flex:1; max-width:420px; margin:0 auto; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:.85rem; color:var(--muted); font-weight:600;}
@@ -206,9 +209,14 @@
   /* ---------- sweat check ---------- */
   .sweat-grid{display:grid; grid-template-columns:1fr 400px; gap:36px; align-items:start;}
   .phone{width:min(390px,100%); margin:0 auto; background:#0b0f1e; border-radius:48px; padding:12px; box-shadow:0 30px 60px rgba(0,10,48,.45); position:sticky; top:18px;}
-  .phone-screen{background:linear-gradient(180deg,#04124a,#020b2e 55%); border-radius:38px; overflow:hidden; color:#fff; min-height:720px; display:flex; flex-direction:column;}
-  .phone-notch{width:110px; height:24px; background:#0b0f1e; border-radius:0 0 16px 16px; margin:0 auto;}
-  .app{padding:14px 20px 24px; flex:1;}
+  /* Regular iPhone size (~390×844): fixed-height frame, content scrolls inside it */
+  .phone-screen{position:relative; background:linear-gradient(180deg,#04124a,#020b2e 55%); border-radius:38px; overflow:hidden; color:#fff; height:min(844px, calc(100dvh - 60px)); min-height:min(620px, calc(100dvh - 60px)); display:flex; flex-direction:column;}
+  .phone-screen::after{content:""; position:absolute; left:50%; bottom:7px; transform:translateX(-50%); width:124px; height:5px; border-radius:999px; background:rgba(255,255,255,.55); pointer-events:none; z-index:2;}
+  .phone-notch{width:110px; height:24px; background:#0b0f1e; border-radius:0 0 16px 16px; margin:0 auto; flex:none;}
+  .app{padding:14px 20px 40px; flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:rgba(140,190,255,.45) transparent; -webkit-overflow-scrolling:touch;}
+  .app::-webkit-scrollbar{width:5px;}
+  .app::-webkit-scrollbar-thumb{background:rgba(140,190,255,.45); border-radius:999px;}
+  .app::-webkit-scrollbar-track{background:transparent;}
   .app-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;}
   .app-head .brandline{display:flex; align-items:center; gap:7px; font-weight:800; letter-spacing:.24em; font-size:.78rem;}
   .app-head .brandline svg{width:17px; height:17px;}
@@ -381,7 +389,7 @@
     </div>
     <p class="sec-sub">Same brand, same proof points — reorganized. The hero keeps the sharpest claims above the fold, the quiz becomes the primary call to action, and shoppers pick a <strong>moment</strong> instead of decoding Electrolytes vs. Energy+ vs. Sparkling Electrolytes vs. Sparkling Energy. Tap the moments.</p>
 
-    <div class="browser" aria-label="Homepage redesign mockup">
+    <div class="browser" tabindex="0" role="region" aria-label="Homepage redesign mockup, scrollable">
       <div class="browser-bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="url">wakewater.com — redesign concept</span>
@@ -466,7 +474,7 @@
       <div class="phone" aria-label="Sweat Check app mockup">
         <div class="phone-screen">
           <div class="phone-notch" aria-hidden="true"></div>
-          <div class="app">
+          <div class="app" tabindex="0" role="region" aria-label="Sweat Check app screen, scrollable">
             <div class="app-head">
               <span class="brandline">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2Z"/><path fill="#8ee63a" d="M13.2 7 9.4 13.4h2.5L10.8 18l3.9-6.4h-2.5L13.2 7Z"/></svg>
