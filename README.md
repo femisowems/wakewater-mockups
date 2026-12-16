@@ -4,6 +4,8 @@
 
 > **Concept only.** This is an independent design exploration. It is not affiliated with, endorsed by, or the live website of WakeWater Beverage Co. No checkout, no orders.
 
+**Live demo:** https://wakewater-mockups.vercel.app
+
 ## Concepts, prioritized
 
 1. **Find Your Wake (P1)** — a 60-second product-finder quiz (moment, sweat level, caffeine, flavour) that ends in one recommended product with the reasons why.
